@@ -142,7 +142,7 @@
   <!-- 底圖預設使用 2-4小斗方全集.jpg，可於下方 JS 設定區一鍵切換為 2-5小斗方全集.jpg 或 大發羊財-小斗方.jpg -->
   <header class="w-full hero-fallback-bg relative overflow-hidden">
     <img id="heroBgImage"
-         src="2-4小斗方全集.jpg"
+         src="images-web/2-4小斗方全集.webp"
          alt="咩好人生 春聯實拍底圖"
          class="absolute inset-0 w-full h-full object-cover object-center"
          onerror="this.style.display='none';" />
@@ -173,30 +173,13 @@
   <!-- ==================== 表單主容器 ==================== -->
   <main class="max-w-3xl mx-auto px-4 sm:px-6 -mt-6 relative z-20 space-y-6">
 
-    <!-- 訂購簡介與新春優惠卡片 -->
-    <section class="bg-white rounded-xl border border-line p-5 sm:p-6 shadow-[0_2px_12px_rgba(34,31,30,0.03)]">
-      <p class="text-sm text-inkSoft leading-relaxed">
-        感謝支持純手寫春聯！請依序選購您喜歡的款式與張數，系統將於底部即時計算總金額（含運費）。
-      </p>
-      <div class="mt-4 pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-        <div class="flex items-center gap-2.5 text-ink">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-seal shrink-0"></span>
-          <span><strong class="font-semibold">17×17cm 小斗方</strong>：$80 / 張，買 5 送 1（6 張 $400）</span>
-        </div>
-        <div class="flex items-center gap-2.5 text-ink">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-seal shrink-0"></span>
-          <span><strong class="font-semibold">34×34cm 大斗方</strong>：$120 / 張，買 5 送 1（6 張 $600）</span>
-        </div>
-      </div>
-    </section>
-
     <form id="orderForm" novalidate class="space-y-6">
 
-      <!-- ==================== 第 1 區：訂購人資料與取貨方式 ==================== -->
-      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
+      <!-- ==================== 第 1 區：訂購人資料 ==================== -->
+      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5 shadow-[0_2px_12px_rgba(34,31,30,0.03)]">
         <div class="border-b border-line pb-3.5">
           <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 01</p>
-          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">訂購人資料與取貨方式</h2>
+          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">訂購人資料</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -218,6 +201,163 @@
                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition" />
             <p class="error-msg hidden text-xs text-seal mt-1">請填寫聯絡電話</p>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 2 區：17×17cm 單字小斗方 ==================== -->
+      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
+        <div class="border-b border-line pb-3.5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 02</p>
+            <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">17×17cm 單字小斗方</h2>
+            <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $80｜買 5 送 1（6 張 $400，可混搭）</p>
+          </div>
+          <div id="smallPromoBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-inkSoft whitespace-nowrap self-start sm:self-auto">
+            已選 0 張・再選 5 張送 1 張
+          </div>
+        </div>
+
+        <!-- 小斗方全集總覽圖位：2-2小斗方全集.jpg -->
+        <div class="rounded-lg border border-line overflow-hidden bg-paper">
+          <img src="images-web/2-2小斗方全集.webp" alt="17x17cm 小斗方全集總覽"
+               data-lightbox-src="images-web/2-2小斗方全集.webp"
+               data-lightbox-title="17×17cm 小斗方全集總覽"
+               title="點擊放大檢視"
+               class="w-full h-auto object-cover cursor-zoom-in transition duration-300 hover:opacity-95"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden py-10 px-4 text-center">
+            <p class="font-serifTC text-sm text-inkSoft">小斗方全集總覽圖位</p>
+            <p class="text-[11px] text-inkSoft/75 mt-1 tracking-wide">檔案：2-2小斗方全集.jpg（放入同資料夾即自動顯示）</p>
+          </div>
+        </div>
+
+        <!-- 買 5 送 1 動態進度條 -->
+        <div class="w-full bg-paper rounded-full h-1.5 overflow-hidden border border-line/60">
+          <div id="smallPromoBar" class="h-full bg-seal transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- 23 款小斗方網格（手機 2 欄 / 桌面 4 欄） -->
+        <div id="smallDoufangGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <!-- 小斗方贈品填寫欄 -->
+        <div class="pt-3 border-t border-line">
+          <label for="smallFreebieNote" class="block text-sm font-medium text-ink mb-1">
+            【小斗方｜買五送一優惠說明與備註】
+            <span id="smallFreebieHint" class="text-xs font-normal text-seal ml-1">滿 6 張系統將自動折抵 1 張金額</span>
+          </label>
+          <p class="text-xs text-inkSoft mb-2">請直接於上方選購含贈品在內的全部張數，每滿 6 張系統會自動於應付總金額折抵 1 張（$80，等於 6 張 $400）；如有額外備註可填寫於下方。</p>
+          <textarea id="smallFreebieNote" rows="2" placeholder="無特殊備註可留白"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
+        </div>
+      </section>
+
+      <!-- ==================== 第 3 區：34×34cm 大張單字斗方 ==================== -->
+      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
+        <div class="border-b border-line pb-3.5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 03</p>
+            <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">34×34cm 大張單字斗方</h2>
+            <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $120｜買 5 送 1（6 張 $600，可混搭）</p>
+          </div>
+          <div id="largePromoBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-inkSoft whitespace-nowrap self-start sm:self-auto">
+            已選 0 張・每滿 6 張自動折抵 $120
+          </div>
+        </div>
+
+        <div class="w-full bg-paper rounded-full h-1.5 overflow-hidden border border-line/60">
+          <div id="largePromoBar" class="h-full bg-seal transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="largeDoufangGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <div class="pt-3 border-t border-line">
+          <label for="largeFreebieNote" class="block text-sm font-medium text-ink mb-1">
+            【大斗方｜買五送一優惠說明與備註】
+            <span id="largeFreebieHint" class="text-xs font-normal text-seal ml-1">滿 6 張系統將自動折抵 1 張金額</span>
+          </label>
+          <p class="text-xs text-inkSoft mb-2">請直接於上方選購含贈品在內的全部張數，每滿 6 張系統會自動於應付總金額折抵 1 張（$120，等於 6 張 $600）；如有額外備註可填寫於下方。</p>
+          <textarea id="largeFreebieNote" rows="2" placeholder="無特殊備註可留白"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
+        </div>
+      </section>
+
+      <!-- ==================== 第 4 區：直立四字春聯 ==================== -->
+      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
+        <div class="border-b border-line pb-3.5">
+          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 04</p>
+          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">直立四字春聯</h2>
+          <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $200｜修長直式紅宣紙書寫</p>
+        </div>
+        <div id="fourCharGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== 第 5 區：旗幟款春聯 ==================== -->
+      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
+        <div class="border-b border-line pb-3.5">
+          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 05</p>
+          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">旗幟款春聯</h2>
+          <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $300｜適合玄關、店面門口或牆面點綴</p>
+        </div>
+        <div id="flagGrid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+      </section>
+
+      <!-- ==================== 第 6 區：七字對聯區 ==================== -->
+      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
+        <div class="border-b border-line pb-3.5">
+          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 06</p>
+          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">七字對聯區</h2>
+          <p class="text-xs sm:text-sm text-inkSoft mt-1">
+            每副含「上聯＋下聯＋橫批」。常規不挑款 $380 / 副；指定文案客製 $500 / 副（自備文案）；專屬嵌字創作 $880 / 副。
+          </p>
+        </div>
+
+        <!-- 七字對聯實拍特寫圖位：對聯特寫.jpg -->
+        <div class="rounded-lg border border-line overflow-hidden bg-paper">
+          <img src="images-web/對聯特寫.webp" alt="七字對聯實拍特寫" loading="lazy"
+               data-lightbox-src="images-web/對聯特寫.webp"
+               data-lightbox-title="七字對聯實拍特寫"
+               title="點擊放大檢視"
+               class="w-full h-auto object-cover cursor-zoom-in transition duration-300 hover:opacity-95"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden py-10 px-4 text-center">
+            <p class="font-serifTC text-sm text-inkSoft">七字對聯實拍特寫圖位</p>
+            <p class="text-[11px] text-inkSoft/75 mt-1 tracking-wide">檔案：對聯特寫.jpg（放入同資料夾即自動顯示）</p>
+          </div>
+        </div>
+
+        <div id="coupletList" class="divide-y divide-line border border-line rounded-lg overflow-hidden"></div>
+
+        <div>
+          <label for="coupletCustomText" class="block text-sm font-medium text-ink mb-1.5">
+            【客製對聯文案填寫區】<span class="text-xs font-normal text-inkSoft">（選填）</span>
+          </label>
+          <textarea id="coupletCustomText" rows="3"
+                    placeholder="有加購「客製對聯 A ($500)」請填入完整上聯、下聯、橫批；加購「B ($880)」請提供姓名或公司行號與祝福方向。"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
+        </div>
+
+        <p class="text-xs text-inkSoft bg-paper px-3.5 py-2.5 rounded-lg border border-line/80">
+          貼心提醒：張貼大門七字對聯時，門心正中央通常會搭配一張 <strong class="font-medium text-ink">34×34cm 大斗方</strong>（如「福」、「滿」、「春」），有需要可回上方第 3 區一併選購。
+        </p>
+      </section>
+
+      <!-- ==================== 第 7 區：其他客製需求、取貨方式與收款對帳 ==================== -->
+      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
+        <div class="border-b border-line pb-3.5">
+          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 07</p>
+          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">其他客製需求、取貨方式與收款對帳</h2>
+        </div>
+
+        <div>
+          <label for="extraCustomNote" class="block text-sm font-medium text-ink mb-1.5">
+            其他尺寸客製化備註 <span class="text-xs font-normal text-inkSoft">（選填）</span>
+          </label>
+          <p class="text-xs text-seal/90 mb-2">
+            ※ 若有填寫此欄特殊客製需求，請先送出表單並暫緩匯款，待確認文案與報價後再付款。
+          </p>
+          <textarea id="extraCustomNote" rows="2"
+                    placeholder="例：特殊四字文案、指定尺寸或包裝需求"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
         </div>
 
         <div>
@@ -257,147 +397,6 @@
                  placeholder="例：7-11 公益門市 或 台中市西區..."
                  class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition" />
         </div>
-      </section>
-
-      <!-- ==================== 第 2 區：17×17cm 單字小斗方 ==================== -->
-      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
-        <div class="border-b border-line pb-3.5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <div>
-            <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 02</p>
-            <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">17×17cm 單字小斗方</h2>
-            <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $80｜買 5 送 1（6 張 $400，可混搭）</p>
-          </div>
-          <div id="smallPromoBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-inkSoft whitespace-nowrap self-start sm:self-auto">
-            已選 0 張・再選 5 張送 1 張
-          </div>
-        </div>
-
-        <!-- 小斗方全集總覽圖位：2-2小斗方全集.jpg -->
-        <div class="rounded-lg border border-line overflow-hidden bg-paper">
-          <img src="2-2小斗方全集.jpg" alt="17x17cm 小斗方全集總覽"
-               class="w-full h-auto object-cover"
-               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-          <div class="hidden py-10 px-4 text-center">
-            <p class="font-serifTC text-sm text-inkSoft">小斗方全集總覽圖位</p>
-            <p class="text-[11px] text-inkSoft/75 mt-1 tracking-wide">檔案：2-2小斗方全集.jpg（放入同資料夾即自動顯示）</p>
-          </div>
-        </div>
-
-        <!-- 買 5 送 1 動態進度條 -->
-        <div class="w-full bg-paper rounded-full h-1.5 overflow-hidden border border-line/60">
-          <div id="smallPromoBar" class="h-full bg-seal transition-all duration-300" style="width: 0%"></div>
-        </div>
-
-        <!-- 13 款小斗方網格（手機 2 欄 / 桌面 4 欄） -->
-        <div id="smallDoufangGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
-
-        <!-- 小斗方贈品填寫欄 -->
-        <div class="pt-3 border-t border-line">
-          <label for="smallFreebieNote" class="block text-sm font-medium text-ink mb-1">
-            【小斗方｜買五送一贈品欄】
-            <span id="smallFreebieHint" class="text-xs font-normal text-seal ml-1">目前可填寫 0 張贈品</span>
-          </label>
-          <p class="text-xs text-inkSoft mb-2">付費選滿 5 張可任選 1 張免費贈送（滿 10 張送 2 張），請直接填寫贈送款式名稱，系統不會重複計費。</p>
-          <textarea id="smallFreebieNote" rows="2" placeholder="未滿 5 張請留白（例：A07 福 × 1）"
-                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
-        </div>
-      </section>
-
-      <!-- ==================== 第 3 區：34×34cm 大張單字斗方 ==================== -->
-      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
-        <div class="border-b border-line pb-3.5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <div>
-            <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 03</p>
-            <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">34×34cm 大張單字斗方</h2>
-            <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $120｜買 5 送 1（6 張 $600，可混搭）</p>
-          </div>
-          <div id="largePromoBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-inkSoft whitespace-nowrap self-start sm:self-auto">
-            已選 0 張・再選 5 張送 1 張
-          </div>
-        </div>
-
-        <div class="w-full bg-paper rounded-full h-1.5 overflow-hidden border border-line/60">
-          <div id="largePromoBar" class="h-full bg-seal transition-all duration-300" style="width: 0%"></div>
-        </div>
-
-        <div id="largeDoufangGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
-
-        <p class="text-[11px] text-inkSoft/80">※ 以上大斗方為排版示意，實拍照片就緒後即可直接替換。</p>
-
-        <div class="pt-3 border-t border-line">
-          <label for="largeFreebieNote" class="block text-sm font-medium text-ink mb-1">
-            【大斗方｜買五送一贈品欄】
-            <span id="largeFreebieHint" class="text-xs font-normal text-seal ml-1">目前可填寫 0 張贈品</span>
-          </label>
-          <textarea id="largeFreebieNote" rows="2" placeholder="未滿 5 張請留白（例：B01 福 × 1）"
-                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
-        </div>
-      </section>
-
-      <!-- ==================== 第 4 區：直立四字春聯 ==================== -->
-      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
-        <div class="border-b border-line pb-3.5">
-          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 04</p>
-          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">直立四字春聯</h2>
-          <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $200｜修長直式紅宣紙書寫</p>
-        </div>
-        <div id="fourCharGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4"></div>
-      </section>
-
-      <!-- ==================== 第 5 區：旗幟款春聯 ==================== -->
-      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
-        <div class="border-b border-line pb-3.5">
-          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 05</p>
-          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">旗幟款春聯</h2>
-          <p class="text-xs sm:text-sm text-inkSoft mt-1">單張 $300｜適合玄關、店面門口或牆面點綴</p>
-        </div>
-        <div id="flagGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"></div>
-      </section>
-
-      <!-- ==================== 第 6 區：七字對聯區 ==================== -->
-      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
-        <div class="border-b border-line pb-3.5">
-          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 06</p>
-          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">七字對聯區</h2>
-          <p class="text-xs sm:text-sm text-inkSoft mt-1">
-            每副含「上聯＋下聯＋橫批」。常規不挑款 $380 / 副；指定文案客製 $500 / 副（自備文案）；專屬嵌字創作 $880 / 副。
-          </p>
-        </div>
-
-        <div id="coupletList" class="divide-y divide-line border border-line rounded-lg overflow-hidden"></div>
-
-        <div>
-          <label for="coupletCustomText" class="block text-sm font-medium text-ink mb-1.5">
-            【客製對聯文案填寫區】<span class="text-xs font-normal text-inkSoft">（選填）</span>
-          </label>
-          <textarea id="coupletCustomText" rows="3"
-                    placeholder="有加購「客製對聯 A ($500)」請填入完整上聯、下聯、橫批；加購「B ($880)」請提供姓名或公司行號與祝福方向。"
-                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
-        </div>
-
-        <p class="text-xs text-inkSoft bg-paper px-3.5 py-2.5 rounded-lg border border-line/80">
-          貼心提醒：張貼大門七字對聯時，門心正中央通常會搭配一張 <strong class="font-medium text-ink">34×34cm 大斗方</strong>（如「福」、「滿」、「春」），有需要可回上方第 3 區一併選購。
-        </p>
-      </section>
-
-      <!-- ==================== 第 7 區：其他客製需求與收款對帳 ==================== -->
-      <section class="bg-white rounded-xl border border-line p-5 sm:p-7 space-y-5">
-        <div class="border-b border-line pb-3.5">
-          <p class="text-[11px] tracking-[0.2em] text-gold font-semibold mb-1">SECTION 07</p>
-          <h2 class="font-serifTC text-lg sm:text-xl font-bold text-ink">其他客製需求與收款對帳</h2>
-        </div>
-
-        <div>
-          <label for="extraCustomNote" class="block text-sm font-medium text-ink mb-1.5">
-            其他尺寸客製化備註 <span class="text-xs font-normal text-inkSoft">（選填）</span>
-          </label>
-          <p class="text-xs text-seal/90 mb-2">
-            ※ 若有填寫此欄特殊客製需求，請先送出表單並暫緩匯款，待確認文案與報價後再付款。
-          </p>
-          <textarea id="extraCustomNote" rows="2"
-                    placeholder="例：特殊四字文案、指定尺寸或包裝需求"
-                    class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition"></textarea>
-        </div>
 
         <!-- 付款方式切換 -->
         <div>
@@ -419,10 +418,25 @@
           <div id="bankCard" class="p-4 rounded-lg border-2 border-seal/70 bg-paper/40 transition">
             <p class="text-xs font-semibold tracking-wider text-seal mb-2">銀行匯款資訊</p>
             <dl class="space-y-1 text-sm text-ink">
-              <div class="flex justify-between gap-2"><dt class="text-inkSoft">銀行代碼</dt><dd class="font-medium">XXX（範例銀行）</dd></div>
-              <div class="flex justify-between gap-2"><dt class="text-inkSoft">匯款帳號</dt><dd id="bankAccountText" class="font-medium tabular-nums">XXXX-XXXX-XXXX-XX</dd></div>
-              <div class="flex justify-between gap-2"><dt class="text-inkSoft">戶名</dt><dd class="font-medium">XXX</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-inkSoft">銀行代碼</dt><dd class="font-medium">822（中國信託）</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-inkSoft">匯款帳號</dt><dd id="bankAccountText" class="font-medium tabular-nums">392540472026</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-inkSoft">戶名</dt><dd class="font-medium">趙苙妘</dd></div>
             </dl>
+            <div class="mt-3 pt-3 border-t border-line/70 flex items-center gap-3">
+              <div class="w-24 h-24 rounded-md border border-line bg-white overflow-hidden shrink-0 flex items-center justify-center hover:border-ink/40 transition">
+                <img src="images-web/ctbc-qr.webp?v=2" alt="中國信託匯款 QR Code"
+                     data-lightbox-src="images-web/ctbc-qr.webp?v=2"
+                     data-lightbox-title="中國信託匯款 QR Code（822｜392540472026）"
+                     title="點擊放大檢視 QR Code"
+                     class="w-full h-full object-contain cursor-zoom-in"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                <span class="hidden text-[10px] text-inkSoft text-center px-1 leading-tight">ctbc-qr.jpg<br/>QR 圖位</span>
+              </div>
+              <div class="text-xs text-inkSoft space-y-1 leading-relaxed">
+                <p class="font-medium text-ink">掃描 QR Code 轉帳</p>
+                <p>點擊圖片可放大檢視，開啟銀行 APP 掃碼即可匯款</p>
+              </div>
+            </div>
             <button type="button" id="copyBankBtn"
                     class="mt-3 w-full py-2 rounded-md border border-line bg-white hover:border-ink text-xs font-medium text-ink transition">
               複製銀行帳號
@@ -431,18 +445,17 @@
 
           <div id="linepayCard" class="p-4 rounded-lg border border-line bg-white transition">
             <p class="text-xs font-semibold tracking-wider text-inkSoft mb-2">LINE Pay 收款資訊</p>
-            <div class="flex items-center gap-3.5">
-              <div class="w-20 h-20 rounded-md border border-line bg-paper overflow-hidden shrink-0 flex items-center justify-center">
-                <img src="linepay.jpg" alt="LINE Pay QR Code"
-                     class="w-full h-full object-cover"
-                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-                <span class="hidden text-[10px] text-inkSoft text-center px-1 leading-tight">linepay.jpg<br/>QR 圖位</span>
+            <div class="text-sm space-y-2">
+              <p class="text-inkSoft text-xs">LINE ID 轉帳</p>
+              <div class="w-full max-w-[180px] rounded-md border border-line bg-paper overflow-hidden">
+                <img src="images-web/LINE圖片.webp" alt="LINE 好友資訊"
+                     data-lightbox-src="images-web/LINE圖片.webp"
+                     data-lightbox-title="LINE 好友資訊"
+                     title="點擊放大檢視"
+                     class="w-full h-auto block cursor-zoom-in transition duration-300 hover:opacity-95"
+                     onerror="this.style.display='none';" />
               </div>
-              <div class="text-sm space-y-1">
-                <p class="text-inkSoft text-xs">LINE ID 轉帳</p>
-                <p class="font-semibold text-ink tracking-wide">XXXXXX</p>
-                <p class="text-[11px] text-inkSoft">掃描左側條碼或搜尋 ID 即可付款</p>
-              </div>
+              <p class="text-[11px] text-inkSoft leading-relaxed">請於 LINE 搜尋好友進行轉帳付款，並於下方填寫您的 LINE Pay 顯示名稱以便對帳。</p>
             </div>
           </div>
         </div>
@@ -535,6 +548,21 @@
     </div>
   </div>
 
+  <!-- ==================== 圖片燈箱放大檢視 Modal ==================== -->
+  <div id="imageLightbox"
+       class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+       role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <button type="button" id="closeLightboxBtn" aria-label="關閉預覽"
+            class="fixed top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none flex items-center justify-center transition cursor-pointer">
+      &times;
+    </button>
+    <div class="relative max-w-[92vw] max-h-[90vh] flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt=""
+           class="max-w-[92vw] max-h-[80vh] w-auto h-auto object-contain rounded-lg shadow-2xl bg-white" />
+      <p id="lightboxCaption" class="text-xs sm:text-sm text-white/95 tracking-wide text-center px-3.5 py-1 rounded-full bg-black/45"></p>
+    </div>
+  </div>
+
   <!-- 輕量複製成功提示 Toast -->
   <div id="toast" class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 transition-opacity duration-200 bg-ink text-white text-xs px-4 py-2 rounded-full shadow-lg">
     已複製銀行帳號
@@ -545,51 +573,83 @@
     // 1. 填入部署好的 Google Apps Script 接收網址，送出後即會自動寫入 Google 試算表
     const GOOGLE_SHEET_SCRIPT_URL = '';
 
-    // 2. 表頭「咩好人生」主視覺底圖檔名
-    //    可直接切換為 '2-5小斗方全集.jpg' 或 '大發羊財-小斗方.jpg'
-    const HERO_BG_FILE = '2-4小斗方全集.jpg';
+    // 2. 圖片資料夾路徑（預設使用壓縮優化版 images-web/，保留原圖於根目錄）
+    const IMG_DIR = 'images-web/';
+
+    // 3. 表頭「咩好人生」主視覺底圖檔名
+    //    可直接切換為 '2-5小斗方全集.webp' 或 'A06大發羊財-小斗方.webp'
+    const HERO_BG_FILE = '2-4小斗方全集.webp';
 
     // 套用設定的底圖
     const heroImgEl = document.getElementById('heroBgImage');
     if (heroImgEl && HERO_BG_FILE) {
-      heroImgEl.src = HERO_BG_FILE;
+      heroImgEl.src = IMG_DIR + HERO_BG_FILE;
     }
 
     // ==================== 商品資料庫 ====================
     const SMALL_DOUFANG = [
-      { id: 'A01', name: '富', short: '富', price: 80, img: '' },
-      { id: 'A02', name: '春', short: '春', price: 80, img: '' },
-      { id: 'A03', name: '旺', short: '旺', price: 80, img: '' },
-      { id: 'A04', name: '滿', short: '滿', price: 80, img: '' },
-      { id: 'A05', name: '吉', short: '吉', price: 80, img: '' },
-      { id: 'A06', name: '大發羊財', short: '財', price: 80, img: '大發羊財-小斗方.jpg', hasPhoto: true },
-      { id: 'A07', name: '福', short: '福', price: 80, img: '' },
-      { id: 'A08', name: '喜', short: '喜', price: 80, img: '' },
-      { id: 'A09', name: '家庭滿', short: '家庭\n滿', price: 80, img: '' },
-      { id: 'A10', name: '咩有 bug', short: '咩有\nbug', price: 80, img: '' },
-      { id: 'A11', name: '咩有加班', short: '咩有\n加班', price: 80, img: '' },
-      { id: 'A12', name: '神采飛羊', short: '神采\n飛羊', price: 80, img: '' },
-      { id: 'A13', name: '小人退散', short: '小人\n退散', price: 80, img: '小人退散-小斗方1.jpg', hasPhoto: true },
+      { id: 'A01', name: '富', short: '富', price: 80, img: 'A01富貴吉羊-小斗方.webp' },
+      { id: 'A02', name: '春', short: '春', price: 80, img: 'A02羊氣迎春-小斗方.webp' },
+      { id: 'A03', name: '旺', short: '旺', price: 80, img: 'A03羊運超旺-小斗方.webp' },
+      { id: 'A04', name: '滿', short: '滿', price: 80, img: 'A04圓滿吉羊-小斗方.webp' },
+      { id: 'A05', name: '吉', short: '吉', price: 80, img: 'A05吉羊報喜-小斗方.webp' },
+      { id: 'A06', name: '大發羊財', short: '財', price: 80, img: 'A06大發羊財-小斗方.webp' },
+      { id: 'A07', name: '福', short: '福', price: 80, img: 'A07羊入福口-小斗方.webp' },
+      { id: 'A08', name: '喜', short: '喜', price: 80, img: 'A08喜羊羊-小斗方.webp' },
+      { id: 'A09', name: '家庭滿', short: '家庭\n滿', price: 80, img: 'A09家庭咩滿-小斗方.webp' },
+      { id: 'A10', name: '咩有 bug', short: '咩有\nbug', price: 80, img: 'A10咩有bug-小斗方.webp' },
+      { id: 'A11', name: '咩有加班', short: '咩有\n加班', price: 80, img: 'A11咩有加班-小斗方.webp' },
+      { id: 'A12', name: '神采飛羊', short: '神采\n飛羊', price: 80, img: 'A12神采飛羊-小斗方.webp' },
+      { id: 'A13', name: '小人退散', short: '小人\n退散', price: 80, img: 'A13小人退散-小斗方2.webp' },
+      { id: 'A14', name: '知足常樂', short: '知足\n常樂', price: 80, img: 'A14知足常樂-小斗方1.webp' },
+      { id: 'A15', name: '幸福咩滿', short: '幸福\n咩滿', price: 80, img: 'A15幸福咩滿-小斗方2.webp' },
+      { id: 'A16', name: '錢進我家', short: '錢進\n我家', price: 80, img: 'A16錢進我家-小斗方.webp' },
+      { id: 'A17', name: '金春', short: '金春', price: 80, img: 'A17金春.webp' },
+      { id: 'A18', name: '金滿', short: '金滿', price: 80, img: 'A18金滿.webp' },
+      { id: 'A19', name: '金福', short: '金福', price: 80, img: 'A19金福.webp' },
+      { id: 'A20', name: '日日是好日', short: '日日\n好日', price: 80, img: 'A20日日是好日-小斗方.webp' },
+      { id: 'A21', name: '吉祥如意', short: '吉祥\n如意', price: 80, img: 'A21吉祥如意.webp' },
+      { id: 'A22', name: '人帥真好', short: '人帥\n真好', price: 80, img: 'A22人帥真好.webp' },
+      { id: 'A23', name: '招財進寶', short: '招財\n進寶', price: 80, img: 'A23招財進寶.webp' },
     ];
 
     const LARGE_DOUFANG = [
-      { id: 'B01', name: '福', short: '福', price: 120 },
-      { id: 'B02', name: '滿', short: '滿', price: 120 },
-      { id: 'B03', name: '春', short: '春', price: 120 },
-      { id: 'B04', name: '財', short: '財', price: 120 },
+      { id: 'B01', name: '福', short: '福', price: 120, img: 'B01富貴吉羊-小斗方拷貝.webp' },
+      { id: 'B02', name: '滿', short: '滿', price: 120, img: 'B02羊氣迎春-小斗方拷貝.webp' },
+      { id: 'B03', name: '春', short: '春', price: 120, img: 'B03羊運超旺-小斗方拷貝.webp' },
+      { id: 'B04', name: '財', short: '財', price: 120, img: 'B04圓滿吉羊-小斗方拷貝.webp' },
+      { id: 'B05', name: '吉羊報喜', short: '吉羊\n報喜', price: 120, img: 'B05吉羊報喜-小斗方拷貝.webp' },
+      { id: 'B06', name: '大發羊財', short: '大發\n羊財', price: 120, img: 'B06大發羊財-小斗方拷貝.webp' },
+      { id: 'B07', name: '羊入福口', short: '羊入\n福口', price: 120, img: 'B07羊入福口-小斗方拷貝.webp' },
+      { id: 'B08', name: '喜羊羊', short: '喜羊羊', price: 120, img: 'B08喜羊羊-小斗方拷貝.webp' },
+      { id: 'B09', name: '家庭咩滿', short: '家庭\n咩滿', price: 120, img: 'B09家庭咩滿-小斗方拷貝.webp' },
+      { id: 'B10', name: '咩有bug', short: '咩有\nbug', price: 120, img: 'B10咩有bug-小斗方拷貝.webp' },
+      { id: 'B11', name: '咩有加班', short: '咩有\n加班', price: 120, img: 'B11咩有加班-小斗方拷貝.webp' },
+      { id: 'B12', name: '神采飛羊', short: '神采\n飛羊', price: 120, img: 'B12神采飛羊-小斗方拷貝.webp' },
+      { id: 'B13', name: '小人退散', short: '小人\n退散', price: 120, img: 'B13小人退散-小斗方2拷貝.webp' },
+      { id: 'B14', name: '知足常樂', short: '知足\n常樂', price: 120, img: 'B14知足常樂-小斗方1拷貝.webp' },
+      { id: 'B15', name: '幸福咩滿', short: '幸福\n咩滿', price: 120, img: 'B15幸福咩滿-小斗方2拷貝.webp' },
+      { id: 'B16', name: '錢進我家', short: '錢進\n我家', price: 120, img: 'B16錢進我家-小斗方拷貝.webp' },
+      { id: 'B17', name: '金春', short: '金春', price: 120, img: 'B17金春拷貝.webp' },
+      { id: 'B18', name: '金滿', short: '金滿', price: 120, img: 'B18金滿拷貝.webp' },
+      { id: 'B19', name: '金福', short: '金福', price: 120, img: 'B19金福拷貝.webp' },
+      { id: 'B20', name: '日日是好日', short: '日日\n好日', price: 120, img: 'B20日日是好日-小斗方拷貝.webp' },
+      { id: 'B21', name: '吉祥如意', short: '吉祥\n如意', price: 120, img: 'B21吉祥如意拷貝.webp' },
+      { id: 'B22', name: '人帥真好', short: '人帥\n真好', price: 120, img: 'B22人帥真好拷貝.webp' },
+      { id: 'B23', name: '招財進寶', short: '招財\n進寶', price: 120, img: 'B23招財進寶拷貝.webp' },
     ];
 
     const FOUR_CHAR = [
-      { id: 'C01', name: '咩有問題', price: 200, tag: '羊年限定' },
-      { id: 'C02', name: '迎春納福', price: 200 },
-      { id: 'C03', name: '五福臨門', price: 200 },
-      { id: 'C04', name: '生意興隆', price: 200 },
-      { id: 'C05', name: '平安喜樂', price: 200 },
+      { id: 'C01', name: '神采飛羊', price: 200, img: 'C01神采飛羊四字.webp' },
+      { id: 'C02', name: '羊年得億', price: 200, img: 'C02羊年得億四字.webp' },
+      { id: 'C03', name: '春福旺財', price: 200, img: 'C03春福旺財四字.webp' },
+      { id: 'C04', name: '咩煩咩惱', price: 200, img: 'C04咩煩咩惱四字.webp' },
+      { id: 'C05', name: '福羊獻瑞', price: 200, img: 'C05福羊獻瑞四字.webp' },
     ];
 
     const FLAG_ITEMS = [
-      { id: 'D01', name: '大吉大利', price: 300 },
-      { id: 'D02', name: '財源廣進', price: 300 },
+      { id: 'D01', name: '羊年平安', price: 300, img: 'D01旗幟.webp' },
+      { id: 'D02', name: '財羊納福', price: 300, img: 'D02旗幟.webp' },
     ];
 
     const COUPLET_ITEMS = [
@@ -619,7 +679,7 @@
           ? `<span class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded bg-ink/75 text-white text-[10px] tracking-wide">有單拍圖</span>`
           : '';
         const imgTag = item.img
-          ? `<img src="${item.img}" alt="${item.name}" class="absolute inset-0 w-full h-full object-cover object-center z-[5]" onerror="this.style.display='none';" />`
+          ? `<img src="${IMG_DIR}${item.img}" alt="${item.name}" loading="lazy" data-lightbox-src="${IMG_DIR}${item.img}" data-lightbox-title="${item.id} ${item.name}（$${item.price}）" title="點擊放大檢視" class="absolute inset-0 w-full h-full object-cover object-center z-[5] cursor-zoom-in transition duration-300 hover:scale-[1.03]" onerror="this.style.display='none';" />`
           : '';
 
         return `
@@ -649,17 +709,24 @@
     // 渲染大斗方卡片
     function renderLargeDoufang() {
       const grid = document.getElementById('largeDoufangGrid');
-      grid.innerHTML = LARGE_DOUFANG.map((item) => `
+      grid.innerHTML = LARGE_DOUFANG.map((item) => {
+        const fontSizeClass = item.short.length > 2 ? 'text-lg sm:text-xl font-semibold' : 'text-3xl sm:text-4xl font-bold';
+        const formattedText = item.short.replace(/\n/g, '<br/>');
+        const imgTag = item.img
+          ? `<img src="${IMG_DIR}${item.img}" alt="大斗方 ${item.name}" loading="lazy" data-lightbox-src="${IMG_DIR}${item.img}" data-lightbox-title="${item.id} 大斗方 ${item.name}（$${item.price}）" title="點擊放大檢視" class="absolute inset-0 w-full h-full object-cover object-center z-[5] cursor-zoom-in transition duration-300 hover:scale-[1.03]" onerror="this.style.display='none';" />`
+          : '';
+        return `
         <div class="rounded-lg border border-line bg-paper/35 p-2.5 flex flex-col justify-between">
           <div class="relative aspect-square w-full rounded-md bg-paper border border-line/70 flex items-center justify-center overflow-hidden mb-2.5">
             <div class="doufang-diamond">
-              <span class="doufang-diamond-text text-4xl font-bold">${item.short}</span>
+              <span class="doufang-diamond-text ${fontSizeClass}">${formattedText}</span>
             </div>
+            ${imgTag}
           </div>
           <div class="space-y-2">
             <div class="flex items-baseline justify-between gap-1">
-              <p class="text-xs sm:text-sm font-medium text-ink">${item.id} ${item.name}</p>
-              <span class="text-xs text-inkSoft">$${item.price}</span>
+              <p class="text-xs sm:text-sm font-medium text-ink truncate">${item.id} ${item.name}</p>
+              <span class="text-xs text-inkSoft shrink-0">$${item.price}</span>
             </div>
             <select data-group="large" data-id="${item.id}" data-name="大斗方 ${item.name}" data-price="${item.price}"
                     aria-label="大斗方 ${item.name} 數量"
@@ -667,24 +734,30 @@
               ${buildOptions(10)}
             </select>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     // 渲染直立四字春聯
     function renderFourChar() {
       const grid = document.getElementById('fourCharGrid');
-      grid.innerHTML = FOUR_CHAR.map((item) => `
-        <div class="rounded-lg border border-line bg-paper/35 p-2.5 flex flex-col justify-between">
-          <div class="relative px-4 py-2 flex items-center justify-center mb-2.5">
-            ${item.tag ? `<span class="absolute top-1 right-1 z-10 px-1.5 py-0.5 rounded bg-seal text-white text-[10px] tracking-wide">${item.tag}</span>` : ''}
-            <div class="vertical-couplet-paper w-full max-w-[92px] rounded-[2px]">
-              <span class="writing-vertical font-serifTC text-xl sm:text-2xl font-bold text-[#fdf6e7]">${item.name}</span>
+      grid.innerHTML = FOUR_CHAR.map((item) => {
+        const imgTag = item.img
+          ? `<img src="${IMG_DIR}${item.img}" alt="${item.name}" loading="lazy" data-lightbox-src="${IMG_DIR}${item.img}" data-lightbox-title="${item.id} ${item.name}（$${item.price}）" title="點擊放大檢視" class="absolute inset-0 w-full h-full object-cover object-center z-[5] cursor-zoom-in transition duration-300 hover:scale-[1.03]" onerror="this.style.display='none';" />`
+          : '';
+        return `
+        <div class="rounded-lg border border-line bg-paper/35 p-3 flex flex-col justify-between">
+          <div class="relative aspect-[3/2] w-full rounded-md bg-paper border border-line/70 flex items-center justify-center overflow-hidden mb-3">
+            ${item.tag ? `<span class="pointer-events-none absolute top-2 right-2 z-10 px-2 py-0.5 rounded bg-seal text-white text-[11px] tracking-wide shadow-sm">${item.tag}</span>` : ''}
+            <div class="vertical-couplet-paper h-[88%] rounded-[2px]">
+              <span class="writing-vertical font-serifTC text-base font-bold text-[#fdf6e7]">${item.name}</span>
             </div>
+            ${imgTag}
           </div>
           <div class="space-y-2">
-            <div class="flex items-baseline justify-between gap-1">
-              <p class="text-xs font-medium text-ink truncate">${item.id} ${item.name}</p>
-              <span class="text-xs text-inkSoft shrink-0">$${item.price}</span>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="text-sm font-medium text-ink">${item.id} ${item.name}</p>
+              <span class="text-xs sm:text-sm text-inkSoft shrink-0">$${item.price}</span>
             </div>
             <select data-group="four" data-id="${item.id}" data-name="四字 ${item.name}" data-price="${item.price}"
                     aria-label="四字 ${item.name} 數量"
@@ -692,23 +765,29 @@
               ${buildOptions(5)}
             </select>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     // 渲染旗幟款
     function renderFlags() {
       const grid = document.getElementById('flagGrid');
-      grid.innerHTML = FLAG_ITEMS.map((item) => `
-        <div class="rounded-lg border border-line bg-paper/35 p-2.5 flex flex-col justify-between">
-          <div class="px-3 py-2 flex items-center justify-center mb-2.5">
-            <div class="flag-pennant w-full max-w-[116px]">
-              <span class="writing-vertical font-serifTC text-xl font-bold text-[#fdf6e7]">${item.name}</span>
+      grid.innerHTML = FLAG_ITEMS.map((item) => {
+        const imgTag = item.img
+          ? `<img src="${IMG_DIR}${item.img}" alt="${item.name}" loading="lazy" data-lightbox-src="${IMG_DIR}${item.img}" data-lightbox-title="${item.id} ${item.name}（$${item.price}）" title="點擊放大檢視" class="absolute inset-0 w-full h-full object-cover object-top z-[5] cursor-zoom-in transition duration-300 hover:scale-[1.03]" onerror="this.style.display='none';" />`
+          : '';
+        return `
+        <div class="rounded-lg border border-line bg-paper/35 p-3 flex flex-col justify-between">
+          <div class="relative aspect-[4/3] w-full rounded-md bg-paper border border-line/70 flex items-center justify-center overflow-hidden mb-3">
+            <div class="flag-pennant h-[86%]">
+              <span class="writing-vertical font-serifTC text-base font-bold text-[#fdf6e7]">${item.name}</span>
             </div>
+            ${imgTag}
           </div>
           <div class="space-y-2">
-            <div class="flex items-baseline justify-between gap-1">
-              <p class="text-xs sm:text-sm font-medium text-ink">${item.id} ${item.name}</p>
-              <span class="text-xs text-inkSoft">$${item.price}</span>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="text-sm font-medium text-ink">${item.id} ${item.name}</p>
+              <span class="text-xs sm:text-sm text-inkSoft shrink-0">$${item.price}</span>
             </div>
             <select data-group="flag" data-id="${item.id}" data-name="旗幟 ${item.name}" data-price="${item.price}"
                     aria-label="旗幟 ${item.name} 數量"
@@ -716,7 +795,8 @@
               ${buildOptions(5)}
             </select>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
 
     // 渲染對聯清單
@@ -764,35 +844,75 @@
         if (group === 'large') largeQty += qty;
       });
 
-      const smallFree = Math.floor(smallQty / 5);
-      const largeFree = Math.floor(largeQty / 5);
+      const smallFree = Math.floor(smallQty / 6);
+      const smallDiscount = smallFree * 80;
+      const largeFree = Math.floor(largeQty / 6);
+      const largeDiscount = largeFree * 120;
+      const totalDiscount = smallDiscount + largeDiscount;
+
+      const rawSubtotal = subtotal;
+      const discountedSubtotal = rawSubtotal - totalDiscount;
 
       const shippingRadio = document.querySelector('input[name="shipping"]:checked');
       const shippingFee = shippingRadio ? parseInt(shippingRadio.value, 10) : 0;
       const shippingLabel = shippingRadio ? shippingRadio.dataset.label : '工作室自取';
-      const grandTotal = subtotal + shippingFee;
+      const grandTotal = discountedSubtotal + shippingFee;
 
-      // 更新小斗方買五送一狀態
-      const smallRem = 5 - (smallQty % 5);
-      document.getElementById('smallPromoBar').style.width = `${Math.min(100, ((smallQty % 5) / 5) * 100 || (smallQty > 0 ? 100 : 0))}%`;
-      document.getElementById('smallPromoBadge').textContent = smallFree > 0
-        ? `已選 ${smallQty} 張・已達標！可免費任選 ${smallFree} 張贈品`
-        : `已選 ${smallQty} 張・再選 ${smallRem} 張送 1 張`;
-      document.getElementById('smallPromoBadge').className = smallFree > 0
+      // 更新小斗方買五送一狀態（每滿 6 張自動折抵 1 張 $80）
+      const smallCycle = smallQty % 6;
+      const smallRem = 6 - smallCycle;
+      const smallBarPct = smallQty === 0 ? 0 : (smallCycle === 0 ? 100 : Math.min(100, (smallCycle / 6) * 100));
+      document.getElementById('smallPromoBar').style.width = `${smallBarPct}%`;
+
+      const smallBadgeEl = document.getElementById('smallPromoBadge');
+      if (smallQty === 0) {
+        smallBadgeEl.textContent = '已選 0 張・每滿 6 張自動折抵 $80';
+      } else if (smallFree > 0 && smallCycle === 0) {
+        smallBadgeEl.textContent = `已選 ${smallQty} 張・買五送一已折抵 ${smallFree} 張（-$${smallDiscount}）`;
+      } else if (smallFree > 0 && smallCycle === 5) {
+        smallBadgeEl.textContent = `已選 ${smallQty} 張・已折抵 $${smallDiscount}・再選 1 張免費！`;
+      } else if (smallFree > 0) {
+        smallBadgeEl.textContent = `已選 ${smallQty} 張・已折抵 $${smallDiscount}・再選 ${smallRem} 張再送 1 張`;
+      } else if (smallCycle === 5) {
+        smallBadgeEl.textContent = '已選 5 張・再選 1 張免費送（6 張只要 $400）！';
+      } else {
+        smallBadgeEl.textContent = `已選 ${smallQty} 張・再選 ${smallRem} 張即享買 5 送 1`;
+      }
+      smallBadgeEl.className = (smallFree > 0 || smallCycle === 5)
         ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-seal/10 border border-seal/25 text-xs text-seal font-medium whitespace-nowrap self-start sm:self-auto'
         : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-inkSoft whitespace-nowrap self-start sm:self-auto';
-      document.getElementById('smallFreebieHint').textContent = `目前可填寫 ${smallFree} 張贈品`;
 
-      // 更新大斗方買五送一狀態
-      const largeRem = 5 - (largeQty % 5);
-      document.getElementById('largePromoBar').style.width = `${Math.min(100, ((largeQty % 5) / 5) * 100 || (largeQty > 0 ? 100 : 0))}%`;
-      document.getElementById('largePromoBadge').textContent = largeFree > 0
-        ? `已選 ${largeQty} 張・已達標！可免費任選 ${largeFree} 張贈品`
-        : `已選 ${largeQty} 張・再選 ${largeRem} 張送 1 張`;
-      document.getElementById('largePromoBadge').className = largeFree > 0
+      document.getElementById('smallFreebieHint').textContent = smallFree > 0
+        ? `已自動折抵 ${smallFree} 張（-$${smallDiscount}）`
+        : (smallCycle === 5 ? '再選 1 張即可免費折抵 $80' : '滿 6 張系統將自動折抵 1 張金額');
+
+      // 更新大斗方買五送一狀態（每滿 6 張自動折抵 1 張 $120）
+      const largeCycle = largeQty % 6;
+      const largeRem = 6 - largeCycle;
+      const largeBarPct = largeQty === 0 ? 0 : (largeCycle === 0 ? 100 : Math.min(100, (largeCycle / 6) * 100));
+      document.getElementById('largePromoBar').style.width = `${largeBarPct}%`;
+
+      const largeBadgeEl = document.getElementById('largePromoBadge');
+      if (largeQty === 0) {
+        largeBadgeEl.textContent = '已選 0 張・每滿 6 張自動折抵 $120';
+      } else if (largeFree > 0 && largeCycle === 0) {
+        largeBadgeEl.textContent = `已選 ${largeQty} 張・買五送一已折抵 ${largeFree} 張（-$${largeDiscount}）`;
+      } else if (largeFree > 0 && largeCycle === 5) {
+        largeBadgeEl.textContent = `已選 ${largeQty} 張・已折抵 $${largeDiscount}・再選 1 張免費！`;
+      } else if (largeFree > 0) {
+        largeBadgeEl.textContent = `已選 ${largeQty} 張・已折抵 $${largeDiscount}・再選 ${largeRem} 張再送 1 張`;
+      } else if (largeCycle === 5) {
+        largeBadgeEl.textContent = '已選 5 張・再選 1 張免費送（6 張只要 $600）！';
+      } else {
+        largeBadgeEl.textContent = `已選 ${largeQty} 張・再選 ${largeRem} 張即享買 5 送 1`;
+      }
+      largeBadgeEl.className = (largeFree > 0 || largeCycle === 5)
         ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-seal/10 border border-seal/25 text-xs text-seal font-medium whitespace-nowrap self-start sm:self-auto'
         : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper border border-line text-xs text-inkSoft whitespace-nowrap self-start sm:self-auto';
-      document.getElementById('largeFreebieHint').textContent = `目前可填寫 ${largeFree} 張贈品`;
+
+      document.getElementById('largeFreebieHint').textContent = largeFree > 0
+        ? `已自動折抵 ${largeFree} 張（-$${largeDiscount}）`
+        : (largeCycle === 5 ? '再選 1 張即可免費折抵 $120' : '滿 6 張系統將自動折抵 1 張金額');
 
       // 更新底部結帳列
       document.getElementById('footerItemCount').textContent = `已選 ${totalQty} 件`;
@@ -800,17 +920,17 @@
       document.getElementById('footerTotal').textContent = `NT$ ${grandTotal.toLocaleString()}`;
 
       const freebiePill = document.getElementById('footerFreebiePill');
-      if (smallFree > 0 || largeFree > 0) {
+      if (smallDiscount > 0 || largeDiscount > 0) {
         const parts = [];
-        if (smallFree > 0) parts.push(`小斗贈 ${smallFree} 張`);
-        if (largeFree > 0) parts.push(`大斗贈 ${largeFree} 張`);
+        if (smallDiscount > 0) parts.push(`小斗買5送1 -$${smallDiscount}`);
+        if (largeDiscount > 0) parts.push(`大斗買5送1 -$${largeDiscount}`);
         freebiePill.textContent = parts.join(' / ');
         freebiePill.classList.remove('hidden');
       } else {
         freebiePill.classList.add('hidden');
       }
 
-      return { items, subtotal, shippingFee, shippingLabel, grandTotal, smallFree, largeFree, totalQty };
+      return { items, rawSubtotal, smallDiscount, largeDiscount, totalDiscount, subtotal: discountedSubtotal, shippingFee, shippingLabel, grandTotal, smallFree, largeFree, totalQty };
     }
 
     // 付款方式卡片高亮切換
@@ -891,15 +1011,30 @@
       // 填入 Modal
       document.getElementById('modalOrderId').textContent = orderId;
       document.getElementById('modalGrandTotal').textContent = `NT$ ${calc.grandTotal.toLocaleString()}`;
-      document.getElementById('modalShippingNote').textContent = `商品小計 $${calc.subtotal.toLocaleString()} ＋ ${calc.shippingLabel} $${calc.shippingFee}`;
+      document.getElementById('modalShippingNote').textContent = calc.totalDiscount > 0
+        ? `商品原價 $${calc.rawSubtotal.toLocaleString()} － 買五送一優惠 $${calc.totalDiscount.toLocaleString()} ＋ ${calc.shippingLabel} $${calc.shippingFee}`
+        : `商品小計 $${calc.subtotal.toLocaleString()} ＋ ${calc.shippingLabel} $${calc.shippingFee}`;
 
       const listEl = document.getElementById('modalItemList');
       if (calc.items.length > 0) {
+        let discountRows = '';
+        if (calc.smallDiscount > 0) {
+          discountRows += `<li class="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-seal/5 text-seal">
+              <span class="font-medium">小斗方買五送一優惠（折抵 ${calc.smallFree} 張）</span>
+              <span class="font-semibold tabular-nums">-$${calc.smallDiscount.toLocaleString()}</span>
+            </li>`;
+        }
+        if (calc.largeDiscount > 0) {
+          discountRows += `<li class="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-seal/5 text-seal">
+              <span class="font-medium">大斗方買五送一優惠（折抵 ${calc.largeFree} 張）</span>
+              <span class="font-semibold tabular-nums">-$${calc.largeDiscount.toLocaleString()}</span>
+            </li>`;
+        }
         listEl.innerHTML = calc.items.map((item) => `
           <li class="flex items-center justify-between gap-2 px-3.5 py-2.5">
             <span class="text-ink">${item.id} ${item.name} × ${item.qty}</span>
             <span class="font-medium text-ink tabular-nums">$${item.lineTotal.toLocaleString()}</span>
-          </li>`).join('');
+          </li>`).join('') + discountRows;
       } else {
         listEl.innerHTML = `<li class="px-3.5 py-2.5 text-inkSoft">（僅填寫特殊客製備註，待私訊報價）</li>`;
       }
@@ -907,8 +1042,10 @@
       const freebieBox = document.getElementById('modalFreebieBox');
       if (calc.smallFree > 0 || calc.largeFree > 0 || smallFreeText || largeFreeText) {
         const lines = [];
-        if (calc.smallFree > 0) lines.push(`小斗方贈品額度：${calc.smallFree} 張（填寫：${smallFreeText || '未填寫'}）`);
-        if (calc.largeFree > 0) lines.push(`大斗方贈品額度：${calc.largeFree} 張（填寫：${largeFreeText || '未填寫'}）`);
+        if (calc.smallFree > 0) lines.push(`小斗方買五送一：已自動折抵 ${calc.smallFree} 張（-$${calc.smallDiscount}）${smallFreeText ? `｜備註：${smallFreeText}` : ''}`);
+        else if (smallFreeText) lines.push(`小斗方備註：${smallFreeText}`);
+        if (calc.largeFree > 0) lines.push(`大斗方買五送一：已自動折抵 ${calc.largeFree} 張（-$${calc.largeDiscount}）${largeFreeText ? `｜備註：${largeFreeText}` : ''}`);
+        else if (largeFreeText) lines.push(`大斗方備註：${largeFreeText}`);
         document.getElementById('modalFreebieContent').innerHTML = lines.join('<br/>');
         freebieBox.classList.remove('hidden');
       } else {
@@ -917,10 +1054,10 @@
 
       const copyBtn = document.getElementById('modalCopyBankBtn');
       if (method === 'bank') {
-        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>銀行匯款</strong><br/>銀行代碼：XXX（範例銀行）｜帳號：XXXX-XXXX-XXXX-XX<br/>您填寫的後五碼：<strong>${proofEl.value.trim()}</strong>`;
+        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>銀行匯款</strong><br/>銀行代碼：822（中國信託）｜帳號：392540472026｜戶名：趙苙妘<br/>您填寫的後五碼：<strong>${proofEl.value.trim()}</strong>`;
         copyBtn.classList.remove('hidden');
       } else {
-        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>LINE Pay 轉帳</strong><br/>LINE ID：XXXXXX<br/>您填寫的顯示名稱：<strong>${proofEl.value.trim()}</strong>`;
+        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>LINE Pay 轉帳</strong><br/>請於 LINE 搜尋好友進行轉帳付款<br/>您填寫的顯示名稱：<strong>${proofEl.value.trim()}</strong>`;
         copyBtn.classList.add('hidden');
       }
 
@@ -941,8 +1078,11 @@
             address: document.getElementById('shippingAddress').value.trim(),
             items: calc.items,
             smallFreeQty: calc.smallFree,
+            smallDiscount: calc.smallDiscount,
             smallFreeText,
             largeFreeQty: calc.largeFree,
+            largeDiscount: calc.largeDiscount,
+            totalDiscount: calc.totalDiscount,
             largeFreeText,
             coupletCustomText: document.getElementById('coupletCustomText').value.trim(),
             extraCustomNote: extraNote,
@@ -957,6 +1097,50 @@
 
       document.getElementById('orderModal').classList.remove('hidden');
     }
+
+    // 圖片燈箱放大檢視（不跳轉頁面）
+    const imageLightbox = document.getElementById('imageLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, title) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = title || '放大預覽';
+      if (title) {
+        lightboxCaption.textContent = title;
+        lightboxCaption.classList.remove('hidden');
+      } else {
+        lightboxCaption.textContent = '';
+        lightboxCaption.classList.add('hidden');
+      }
+      imageLightbox.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox() {
+      imageLightbox.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox-src]');
+      if (trigger) {
+        e.preventDefault();
+        openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxTitle || trigger.alt || '');
+      }
+    });
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    imageLightbox.addEventListener('click', (e) => {
+      if (e.target === imageLightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !imageLightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
 
     // 初始化
     renderSmallDoufang();
