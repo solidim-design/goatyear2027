@@ -391,11 +391,12 @@
 
         <div>
           <label for="shippingAddress" class="block text-sm font-medium text-ink mb-1.5">
-            收件門市名稱 / 郵寄地址 <span class="text-xs font-normal text-inkSoft">（自取免填）</span>
+            收件門市名稱 / 郵寄地址 <span id="shippingAddressHint" class="text-xs font-normal text-inkSoft">（自取免填）</span>
           </label>
           <input id="shippingAddress" name="shippingAddress" type="text"
                  placeholder="例：7-11 公益門市 或 台中市西區..."
                  class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition" />
+          <p class="error-msg hidden text-xs text-seal mt-1">選擇寄送方式時請填寫收件門市名稱或郵寄地址</p>
         </div>
 
         <!-- 付款方式切換 -->
@@ -506,8 +507,8 @@
         <p class="text-xs text-inkSoft mt-1">訂單編號：<span id="modalOrderId" class="font-medium text-ink tabular-nums"></span></p>
       </div>
 
-      <div id="modalPreviewNotice" class="text-xs text-inkSoft bg-paper border border-line rounded-lg px-3.5 py-2.5 leading-relaxed">
-        目前為預覽模式（尚未填入 Google 試算表接收網址）。正式上線時，按下送出會自動將此筆訂單寫入您的 Google 試算表後台。
+      <div id="modalSubmitNotice" class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5 leading-relaxed">
+        感謝訂購！請點擊下方「複製訂單明細」傳送至 LINE 確認，完成付款後即為您安排手寫與出貨。
       </div>
 
       <div class="bg-paper rounded-xl p-4 text-center border border-line">
@@ -535,15 +536,21 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 pt-1">
-        <button type="button" id="closeModalBtn"
-                class="py-2.5 rounded-lg border border-line bg-white hover:border-ink text-sm font-medium text-ink transition">
-          返回修改訂單
+      <div class="space-y-2.5 pt-1">
+        <button type="button" id="copyOrderSummaryBtn"
+                class="w-full py-3 rounded-lg bg-seal hover:bg-sealHover text-white text-sm font-semibold tracking-wide transition cursor-pointer">
+          複製訂單明細（傳送至 LINE）
         </button>
-        <button type="button" id="resetOrderBtn"
-                class="py-2.5 rounded-lg bg-ink hover:bg-black text-white text-sm font-medium transition">
-          清空重新選購
-        </button>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="closeModalBtn"
+                  class="py-2.5 rounded-lg border border-line bg-white hover:border-ink text-sm font-medium text-ink transition cursor-pointer">
+            返回修改訂單
+          </button>
+          <button type="button" id="resetOrderBtn"
+                  class="py-2.5 rounded-lg bg-ink hover:bg-black text-white text-sm font-medium transition cursor-pointer">
+            清空重新選購
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -571,7 +578,7 @@
   <script>
     // ==================== 【正式上線設定區】 ====================
     // 1. 填入部署好的 Google Apps Script 接收網址，送出後即會自動寫入 Google 試算表
-    const GOOGLE_SHEET_SCRIPT_URL = '';
+    const GOOGLE_SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby7CCNVD1AhZR6Ac8QJvfuywmDjkWZVL8z05JrkK_XcS-uQ2IMKA9R-q2jlrMRK_ZGbQQ/exec';
 
     // 2. 圖片資料夾路徑（預設使用壓縮優化版 images-web/，保留原圖於根目錄）
     const IMG_DIR = 'images-web/';
@@ -947,33 +954,146 @@
       }
     }
 
-    // 複製銀行帳號（相容 iFrame）
-    function copyBankAccount() {
-      const text = document.getElementById('bankAccountText').textContent.trim();
+    // Toast 提示
+    let toastTimer = null;
+    function showToast(message, duration = 2000) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0'), duration);
+    }
+
+    // 通用複製文字（優先 Clipboard API，並相容 iFrame / HTTP）
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
       const temp = document.createElement('textarea');
       temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
       document.body.appendChild(temp);
       temp.select();
       document.execCommand('copy');
       document.body.removeChild(temp);
+      showToast(successMsg);
+    }
 
-      const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 1800);
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 複製銀行帳號
+    function copyBankAccount() {
+      const text = document.getElementById('bankAccountText').textContent.trim();
+      copyText(text, '已複製銀行帳號');
+    }
+
+    // 更新收件地址提示（寄送時標示必填）
+    function updateShippingAddressHint() {
+      const shippingRadio = document.querySelector('input[name="shipping"]:checked');
+      const shippingFee = shippingRadio ? parseInt(shippingRadio.value, 10) : 0;
+      const hintEl = document.getElementById('shippingAddressHint');
+      const addrEl = document.getElementById('shippingAddress');
+      if (shippingFee > 0) {
+        hintEl.innerHTML = '<span class="text-seal">*</span>（選擇寄送請必填）';
+      } else {
+        hintEl.textContent = '（自取免填）';
+        addrEl.classList.remove('field-error');
+        const msg = addrEl.parentElement.querySelector('.error-msg');
+        if (msg) msg.classList.add('hidden');
+      }
+    }
+
+    // 產生可貼到 LINE 的純文字訂單明細
+    let lastOrderSummaryText = '';
+    function buildOrderSummaryText(data) {
+      const lines = [
+        '【2027 咩好人生 手寫春聯訂單】',
+        `訂單編號：${data.orderId}`,
+        `訂購人：${data.name}`,
+        `聯絡電話：${data.phone}`,
+        `取貨方式：${data.shipping}（$${data.shippingFee}）`,
+      ];
+      if (data.address) {
+        lines.push(`收件門市 / 地址：${data.address}`);
+      }
+
+      lines.push('', '【選購明細】');
+      if (data.items.length > 0) {
+        data.items.forEach((item) => {
+          lines.push(`・${item.id} ${item.name} × ${item.qty}（$${item.lineTotal.toLocaleString()}）`);
+        });
+      } else {
+        lines.push('・（僅填寫特殊客製備註，待私訊報價）');
+      }
+      if (data.smallDiscount > 0) {
+        lines.push(`・小斗方買五送一折抵（${data.smallFreeQty} 張）：-$${data.smallDiscount.toLocaleString()}`);
+      }
+      if (data.largeDiscount > 0) {
+        lines.push(`・大斗方買五送一折抵（${data.largeFreeQty} 張）：-$${data.largeDiscount.toLocaleString()}`);
+      }
+
+      const notes = [];
+      if (data.smallFreeText) notes.push(`小斗方備註：${data.smallFreeText}`);
+      if (data.largeFreeText) notes.push(`大斗方備註：${data.largeFreeText}`);
+      if (data.coupletCustomText) notes.push(`客製對聯文案：${data.coupletCustomText}`);
+      if (data.extraCustomNote) notes.push(`其他客製備註：${data.extraCustomNote}`);
+      if (notes.length > 0) {
+        lines.push('', '【備註 / 客製內容】', ...notes);
+      }
+
+      lines.push('', '【金額與付款】');
+      if (data.totalDiscount > 0) {
+        lines.push(`商品原價：$${data.rawSubtotal.toLocaleString()}（優惠折抵 -$${data.totalDiscount.toLocaleString()}）`);
+      } else {
+        lines.push(`商品小計：$${data.subtotal.toLocaleString()}`);
+      }
+      lines.push(`運費：$${data.shippingFee}`);
+      lines.push(`應付總金額：NT$ ${data.grandTotal.toLocaleString()}`);
+      lines.push(`付款方式：${data.paymentMethod === 'bank' ? '銀行匯款（822 中國信託）' : 'LINE Pay 轉帳'}`);
+      lines.push(`${data.paymentMethod === 'bank' ? '匯款帳號後五碼' : 'LINE Pay 顯示名稱'}：${data.paymentProof}`);
+
+      return lines.join('\n');
     }
 
     // 表單驗證與送出
-    function handleSubmit() {
+    let isSubmitting = false;
+    async function handleSubmit() {
+      if (isSubmitting) return;
+
       const calc = calculateOrder();
       const nameEl = document.getElementById('customerName');
       const phoneEl = document.getElementById('customerPhone');
+      const addrEl = document.getElementById('shippingAddress');
       const proofEl = document.getElementById('paymentProof');
+      const coupletCustomText = document.getElementById('coupletCustomText').value.trim();
       const extraNote = document.getElementById('extraCustomNote').value.trim();
 
       let firstInvalid = null;
-      [nameEl, phoneEl, proofEl].forEach((el) => {
+      const requiredFields = [nameEl, phoneEl];
+      if (calc.shippingFee > 0) requiredFields.push(addrEl);
+      requiredFields.push(proofEl);
+
+      [nameEl, phoneEl, addrEl, proofEl].forEach((el) => {
         const msg = el.parentElement.querySelector('.error-msg');
-        if (!el.value.trim()) {
+        const isRequired = requiredFields.includes(el);
+        if (isRequired && !el.value.trim()) {
           el.classList.add('field-error');
           if (msg) msg.classList.remove('hidden');
           if (!firstInvalid) firstInvalid = el;
@@ -990,13 +1110,7 @@
       }
 
       if (calc.totalQty === 0 && !extraNote) {
-        const toast = document.getElementById('toast');
-        toast.textContent = '請至少選購 1 件春聯或填寫客製需求';
-        toast.classList.remove('opacity-0');
-        setTimeout(() => {
-          toast.classList.add('opacity-0');
-          toast.textContent = '已複製銀行帳號';
-        }, 2200);
+        showToast('請至少選購 1 件春聯或填寫客製需求', 2200);
         return;
       }
 
@@ -1007,6 +1121,33 @@
       const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'bank';
       const smallFreeText = document.getElementById('smallFreebieNote').value.trim();
       const largeFreeText = document.getElementById('largeFreebieNote').value.trim();
+      const paymentProof = proofEl.value.trim();
+
+      const orderPayload = {
+        orderId,
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        shipping: calc.shippingLabel,
+        shippingFee: calc.shippingFee,
+        address: addrEl.value.trim(),
+        items: calc.items,
+        rawSubtotal: calc.rawSubtotal,
+        smallFreeQty: calc.smallFree,
+        smallDiscount: calc.smallDiscount,
+        smallFreeText,
+        largeFreeQty: calc.largeFree,
+        largeDiscount: calc.largeDiscount,
+        largeFreeText,
+        totalDiscount: calc.totalDiscount,
+        subtotal: calc.subtotal,
+        coupletCustomText,
+        extraCustomNote: extraNote,
+        paymentMethod: method,
+        paymentProof,
+        grandTotal: calc.grandTotal,
+      };
+
+      lastOrderSummaryText = buildOrderSummaryText(orderPayload);
 
       // 填入 Modal
       document.getElementById('modalOrderId').textContent = orderId;
@@ -1032,7 +1173,7 @@
         }
         listEl.innerHTML = calc.items.map((item) => `
           <li class="flex items-center justify-between gap-2 px-3.5 py-2.5">
-            <span class="text-ink">${item.id} ${item.name} × ${item.qty}</span>
+            <span class="text-ink">${escapeHtml(item.id)} ${escapeHtml(item.name)} × ${item.qty}</span>
             <span class="font-medium text-ink tabular-nums">$${item.lineTotal.toLocaleString()}</span>
           </li>`).join('') + discountRows;
       } else {
@@ -1042,10 +1183,10 @@
       const freebieBox = document.getElementById('modalFreebieBox');
       if (calc.smallFree > 0 || calc.largeFree > 0 || smallFreeText || largeFreeText) {
         const lines = [];
-        if (calc.smallFree > 0) lines.push(`小斗方買五送一：已自動折抵 ${calc.smallFree} 張（-$${calc.smallDiscount}）${smallFreeText ? `｜備註：${smallFreeText}` : ''}`);
-        else if (smallFreeText) lines.push(`小斗方備註：${smallFreeText}`);
-        if (calc.largeFree > 0) lines.push(`大斗方買五送一：已自動折抵 ${calc.largeFree} 張（-$${calc.largeDiscount}）${largeFreeText ? `｜備註：${largeFreeText}` : ''}`);
-        else if (largeFreeText) lines.push(`大斗方備註：${largeFreeText}`);
+        if (calc.smallFree > 0) lines.push(`小斗方買五送一：已自動折抵 ${calc.smallFree} 張（-$${calc.smallDiscount}）${smallFreeText ? `｜備註：${escapeHtml(smallFreeText)}` : ''}`);
+        else if (smallFreeText) lines.push(`小斗方備註：${escapeHtml(smallFreeText)}`);
+        if (calc.largeFree > 0) lines.push(`大斗方買五送一：已自動折抵 ${calc.largeFree} 張（-$${calc.largeDiscount}）${largeFreeText ? `｜備註：${escapeHtml(largeFreeText)}` : ''}`);
+        else if (largeFreeText) lines.push(`大斗方備註：${escapeHtml(largeFreeText)}`);
         document.getElementById('modalFreebieContent').innerHTML = lines.join('<br/>');
         freebieBox.classList.remove('hidden');
       } else {
@@ -1053,46 +1194,44 @@
       }
 
       const copyBtn = document.getElementById('modalCopyBankBtn');
+      const safeProof = escapeHtml(paymentProof);
       if (method === 'bank') {
-        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>銀行匯款</strong><br/>銀行代碼：822（中國信託）｜帳號：392540472026｜戶名：趙苙妘<br/>您填寫的後五碼：<strong>${proofEl.value.trim()}</strong>`;
+        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>銀行匯款</strong><br/>銀行代碼：822（中國信託）｜帳號：392540472026｜戶名：趙苙妘<br/>您填寫的後五碼：<strong>${safeProof}</strong>`;
         copyBtn.classList.remove('hidden');
       } else {
-        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>LINE Pay 轉帳</strong><br/>請於 LINE 搜尋好友進行轉帳付款<br/>您填寫的顯示名稱：<strong>${proofEl.value.trim()}</strong>`;
+        document.getElementById('modalPaymentInfo').innerHTML = `付款方式：<strong>LINE Pay 轉帳</strong><br/>請於 LINE 搜尋好友進行轉帳付款<br/>您填寫的顯示名稱：<strong>${safeProof}</strong>`;
         copyBtn.classList.add('hidden');
       }
 
-      // 若已設定 Google Apps Script 網址，自動送出至 Google 試算表
-      const previewNotice = document.getElementById('modalPreviewNotice');
-      if (GOOGLE_SHEET_SCRIPT_URL) {
-        previewNotice.textContent = '訂單資料已送出至後台試算表，請於完成付款後保留明細！';
-        fetch(GOOGLE_SHEET_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            orderId,
-            name: nameEl.value.trim(),
-            phone: phoneEl.value.trim(),
-            shipping: calc.shippingLabel,
-            shippingFee: calc.shippingFee,
-            address: document.getElementById('shippingAddress').value.trim(),
-            items: calc.items,
-            smallFreeQty: calc.smallFree,
-            smallDiscount: calc.smallDiscount,
-            smallFreeText,
-            largeFreeQty: calc.largeFree,
-            largeDiscount: calc.largeDiscount,
-            totalDiscount: calc.totalDiscount,
-            largeFreeText,
-            coupletCustomText: document.getElementById('coupletCustomText').value.trim(),
-            extraCustomNote: extraNote,
-            paymentMethod: method,
-            paymentProof: proofEl.value.trim(),
-            grandTotal: calc.grandTotal,
-          }),
-        }).catch(() => {});
+      // 正式送出至 Google 試算表後台（使用 text/plain 避免 Apps Script CORS 預檢問題）
+      const submitBtn = document.getElementById('submitOrderBtn');
+      const submitNotice = document.getElementById('modalSubmitNotice');
+      const scriptUrl = GOOGLE_SHEET_SCRIPT_URL.trim();
+
+      if (scriptUrl) {
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = '訂單送出中...';
+        try {
+          await fetch(scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(orderPayload),
+          });
+          submitNotice.className = 'text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5 leading-relaxed';
+          submitNotice.textContent = '訂單已成功送出！建議點擊下方「複製訂單明細」傳送至 LINE，以利後續核對款項與出貨。';
+        } catch (err) {
+          submitNotice.className = 'text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3.5 py-2.5 leading-relaxed';
+          submitNotice.textContent = '網路連線異常，請點擊下方「複製訂單明細」直接傳送至 LINE 確認訂單，我們會立即為您處理！';
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '確認送出訂單';
+        }
       } else {
-        previewNotice.classList.remove('hidden');
+        submitNotice.className = 'text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5 leading-relaxed';
+        submitNotice.textContent = '感謝訂購！請點擊下方「複製訂單明細」傳送至 LINE 確認，完成付款後即為您安排手寫與出貨。';
       }
 
       document.getElementById('orderModal').classList.remove('hidden');
@@ -1150,11 +1289,15 @@
     renderCouplets();
     calculateOrder();
     updatePaymentCards();
+    updateShippingAddressHint();
 
     // 事件監聽
     document.addEventListener('change', (e) => {
       if (e.target.matches('select.qty-select, input[name="shipping"]')) {
         calculateOrder();
+      }
+      if (e.target.matches('input[name="shipping"]')) {
+        updateShippingAddressHint();
       }
       if (e.target.matches('input[name="paymentMethod"]')) {
         updatePaymentCards();
@@ -1163,6 +1306,11 @@
 
     document.getElementById('copyBankBtn').addEventListener('click', copyBankAccount);
     document.getElementById('modalCopyBankBtn').addEventListener('click', copyBankAccount);
+    document.getElementById('copyOrderSummaryBtn').addEventListener('click', () => {
+      if (lastOrderSummaryText) {
+        copyText(lastOrderSummaryText, '已複製訂單明細，可直接貼到 LINE 傳送！');
+      }
+    });
     document.getElementById('submitOrderBtn').addEventListener('click', handleSubmit);
     document.getElementById('closeModalBtn').addEventListener('click', () => {
       document.getElementById('orderModal').classList.add('hidden');
@@ -1171,6 +1319,7 @@
       document.getElementById('orderForm').reset();
       calculateOrder();
       updatePaymentCards();
+      updateShippingAddressHint();
       document.getElementById('orderModal').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
