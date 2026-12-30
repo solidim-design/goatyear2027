@@ -419,6 +419,14 @@
           <p class="error-msg hidden text-xs text-seal mt-1">選擇寄送方式時請填寫收件門市名稱或郵寄地址</p>
         </div>
 
+        <div>
+          <label for="expectedDate" class="block text-sm font-medium text-ink mb-1.5">
+            預計擁有時間 <span class="text-xs font-normal text-inkSoft">（我不一定會如期，只是參考）</span>
+          </label>
+          <input id="expectedDate" name="expectedDate" type="date"
+                 class="w-full px-3.5 py-2.5 rounded-lg border border-line text-sm bg-paper/40 focus:bg-white focus:outline-none focus:border-ink transition" />
+        </div>
+
         <!-- 付款方式切換 -->
         <div>
           <span class="block text-sm font-medium text-ink mb-2">付款方式 <span class="text-seal">*</span></span>
@@ -535,6 +543,11 @@
         <p class="text-xs text-inkSoft mb-1">本次應付總金額（含運費）</p>
         <p id="modalGrandTotal" class="font-serifTC text-3xl font-bold text-seal tabular-nums">NT$ 0</p>
         <p id="modalShippingNote" class="text-xs text-inkSoft mt-1"></p>
+      </div>
+
+      <div class="p-3.5 rounded-lg border border-line bg-paper/40 text-xs text-ink space-y-1">
+        <p class="font-semibold text-ink">取貨與預計擁有時間</p>
+        <p id="modalDeliveryContent" class="text-inkSoft leading-relaxed"></p>
       </div>
 
       <div>
@@ -1053,6 +1066,9 @@
       if (data.address) {
         lines.push(`收件門市 / 地址：${data.address}`);
       }
+      if (data.expectedDate) {
+        lines.push(`預計擁有時間（參考）：${data.expectedDate}`);
+      }
 
       lines.push('', '【選購明細】');
       if (data.items.length > 0) {
@@ -1150,6 +1166,7 @@
         shipping: calc.shippingLabel,
         shippingFee: calc.shippingFee,
         address: addrEl.value.trim(),
+        expectedDate: document.getElementById('expectedDate').value.trim(),
         items: calc.items,
         rawSubtotal: calc.rawSubtotal,
         smallFreeQty: calc.smallFree,
@@ -1212,6 +1229,12 @@
       } else {
         freebieBox.classList.add('hidden');
       }
+
+      const deliveryLines = [
+        `取貨方式：<strong>${escapeHtml(calc.shippingLabel)}</strong>${orderPayload.address ? `（${escapeHtml(orderPayload.address)}）` : ''}`,
+        `預計擁有時間：<strong>${orderPayload.expectedDate ? escapeHtml(orderPayload.expectedDate) : '未指定'}</strong>${orderPayload.expectedDate ? '（僅供參考，不一定如期）' : ''}`,
+      ];
+      document.getElementById('modalDeliveryContent').innerHTML = deliveryLines.join('<br/>');
 
       const copyBtn = document.getElementById('modalCopyBankBtn');
       const safeProof = escapeHtml(paymentProof);
